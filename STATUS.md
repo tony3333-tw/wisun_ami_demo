@@ -34,3 +34,4 @@ The Wi-SUN stack stays on the Amiccom BR; this repo is host side only.
 
 ## Log
 - 2026-12-19 P0: repo created, symlinked into WSL2, .gitattributes (LF) added.
+- 2026-12-19 v0.0.1 tagged. Plan: Phase I WSL2 + fake data, Phase II RPi4 + real nodes.
