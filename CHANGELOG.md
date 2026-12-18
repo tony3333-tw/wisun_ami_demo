@@ -5,6 +5,12 @@ Format follows Keep a Changelog; versions follow ROADMAP.md.
 
 ## [Unreleased]
 
+## [0.0.3] - 2026-12-19
+### Added
+- wisun_ami_udp: gen_server receiving node packets on [fd00::1]:7890;
+  logs source address, port and raw payload.
+- wisun_ami_sup starts wisun_ami_udp; rebar3 shell boots wisun_ami.
+
 ## [0.0.2] - 2026-12-19
 ### Added
 - wisun_ami_fake: three fake nodes (fd00::11-13) send a reading every 5 s

@@ -6,8 +6,8 @@ The Wi-SUN stack stays on the Amiccom BR; this repo is host side only.
 Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 
 ## Current
-- Version: v0.0.2 (P1 done)
-- Next: P2, wisun_ami UDP receiver on [fd00::1]:7890
+- Version: v0.0.3 (P2 done)
+- Next: P3, wisun_ami_decode + MQTT publish wisun/ami/<node>
 
 ## Stack (same as wisun_mesh_demo)
 - asdf Erlang 27.3.4.3, rebar3 (see .tool-versions)
@@ -35,3 +35,4 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 - 2026-12-19 P0: repo created, symlinked into WSL2, .gitattributes (LF) added.
 - 2026-12-19 v0.0.1 tagged. Plan: Phase I WSL2 + fake data, Phase II RPi4 + real nodes.
 - 2026-12-19 P1 done: fake sender verified with tcpdump; ROADMAP.md and CHANGELOG.md added.
+- 2026-12-19 P2 done: wisun_ami_udp receives fake nodes, started by supervisor.
