@@ -36,7 +36,8 @@ handle_info({udp, Socket, Addr, _Port, Packet},
             #state{socket = Socket} = State) ->
     case wisun_ami_decode:decode(Addr, Packet) of
         {ok, Reading} ->
-            print_reading(Reading);
+            print_reading(Reading),
+            wisun_ami_mqtt:publish(Reading);
         {error, Reason} ->
             io:format("bad packet from ~s: ~p ~p~n",
                       [inet:ntoa(Addr), Reason, Packet])
