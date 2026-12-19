@@ -76,7 +76,7 @@ ignored_and_errors() ->
 
 trim_keeps_newest() ->
     ok = wisun_ami_store_db:clear(),
-    Opts = ?OPTS#store_opts{max_rx = 2},
+    Opts = #store_opts{storage = ram_copies, max_rx = 2},
     Topic = <<"ami/rx/fd00::11">>,
     [ok = wisun_ami_store_db:handle(Topic, reading(<<"fd00::11">>, S, 100 + S), Opts)
      || S <- [0, 1, 2]],
