@@ -37,3 +37,45 @@ flowchart TD
     B -.->|"bad JSON or missing field"| H["nothing written<br/>warning logged"]
     R[/"Read side, for the P5 Yaws page:<br/>nodes(), rx(N), rx_count(), status()"/]
 ```
+
+### Development workflow (from v0.0.4 on)
+
+Win11 writes, WSL2 (later the RPi4) only runs. Same steps for every change.
+
+```mermaid
+flowchart LR
+    subgraph W["Win11 clone: Git Bash + GitHub Desktop"]
+        E["edit files<br/>(Git Bash)"] --> C["commit + push<br/>(GitHub Desktop)"]
+    end
+    C --> G[("GitHub<br/>tony3333-tw/wisun_ami_demo")]
+    G --> P
+    subgraph L["WSL2 clone, later RPi4"]
+        P["git pull"] --> R["rebar3 compile / eunit / shell"]
+    end
+    R -.->|"only when deps change:<br/>copy rebar.lock back to Win11"| E
+```
+
+Tags: create in GitHub Desktop on the top row of History (reopen Desktop
+first if it looks out of date), then Push origin.
+
+### Data flow (Phase I)
+
+Two Erlang nodes that talk only through the broker.
+
+```mermaid
+flowchart LR
+    F["wisun_ami_fake<br/>fd00::11-13 port 7889"] -->|"UDP"| U
+    subgraph A["node 1: wisun_ami (rebar3 shell)"]
+        U["wisun_ami_udp<br/>fd00::1 port 7890"] --> D["wisun_ami_decode<br/>reading record"]
+        D --> M["wisun_ami_mqtt"]
+    end
+    M -->|"ami/rx/addr<br/>ami/status"| B[("mosquitto")]
+    B -->|"ami/#"| S
+    subgraph N["node 2: wisun_ami_store (--sname wisun_ami_store)"]
+        S["wisun_ami_store"] --> DB[("wisun_ami_store_db<br/>Mnesia")]
+    end
+    DB -.-> Y["Yaws page<br/>(P5)"]
+```
+
+In Phase II only the left box changes: Amiccom nodes -> BR -> SLIP ->
+tunslip6 -> tun0 instead of wisun_ami_fake.
