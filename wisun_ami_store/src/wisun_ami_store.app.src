@@ -5,7 +5,8 @@
     {mod, {wisun_ami_store_app, []}},
     {applications, [
         kernel,
-        stdlib
+        stdlib,
+        emqtt
     ]},
     {env, []},
     {modules, []},
