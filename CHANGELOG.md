@@ -5,6 +5,21 @@ Format follows Keep a Changelog; versions follow ROADMAP.md.
 
 ## [Unreleased]
 
+## [0.0.4] - 2026-12-19
+### Added
+- wisun_ami_decode: payload v1 -> #reading{} record, eunit tests
+  (including a real captured packet).
+- wisun_ami_mqtt: emqtt connector (connect, 5 s retry, last will);
+  publishes readings to ami/rx/<addr> as JSON, ami/status retained.
+- emqtt 1.16.1 from git (no QUIC), gun 2.1.0, cowlib 2.13.0, as in
+  wisun_mesh_demo.
+- README: how it works (fake nodes -> UDP -> decoder -> MQTT).
+### Changed
+- Layout: two rebar3 projects (wisun_ami, wisun_ami_store) like
+  wisun_mesh_demo, instead of one umbrella.
+- MQTT prefix ami/ instead of wisun/ami/, so the two demos never mix.
+- wisun_ami_udp decodes and publishes each reading.
+
 ## [0.0.3] - 2026-12-19
 ### Added
 - wisun_ami_udp: gen_server receiving node packets on [fd00::1]:7890;

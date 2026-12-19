@@ -1,13 +1,13 @@
 # wisun_ami_demo — STATUS
 
 Host-side bridge for the Amiccom A9146M4 Wi-SUN border router, same track as wisun_mesh_demo:
-BR (SLIP, IPv6) -> tunslip6 -> wisun_ami (Erlang UDP receiver) -> MQTT wisun/ami/... -> wisun_ami_store (Mnesia + Yaws, one node).
+BR (SLIP, IPv6) -> tunslip6 -> wisun_ami (Erlang UDP receiver) -> MQTT ami/rx/<addr> -> wisun_ami_store (Mnesia + Yaws, one node).
 The Wi-SUN stack stays on the Amiccom BR; this repo is host side only.
 Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 
 ## Current
-- Version: v0.0.3 (P2 done)
-- Next: P3, wisun_ami_decode + MQTT publish wisun/ami/<node>
+- Version: v0.0.4 (P3 done)
+- Next: P4, wisun_ami_store: subscribe ami/# -> Mnesia (last 15000 rx)
 
 ## Stack (same as wisun_mesh_demo)
 - asdf Erlang 27.3.4.3, rebar3 (see .tool-versions)
@@ -36,3 +36,4 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 - 2026-12-19 v0.0.1 tagged. Plan: Phase I WSL2 + fake data, Phase II RPi4 + real nodes.
 - 2026-12-19 P1 done: fake sender verified with tcpdump; ROADMAP.md and CHANGELOG.md added.
 - 2026-12-19 P2 done: wisun_ami_udp receives fake nodes, started by supervisor.
+- 2026-12-19 P3 done: fake nodes -> UDP -> decoder -> MQTT ami/rx/<addr>; prefix ami/ (not wisun/) so it never mixes with wisun_mesh_demo's store; layout changed to two rebar3 projects like wisun_mesh_demo.

@@ -6,7 +6,7 @@
 | v0.0.1 | P0 | Repo setup: symlink, .gitattributes, STATUS.md, .tool-versions, rebar3 skeleton | done |
 | v0.0.2 | P1 | Fake node sender: fd00::11-13:7889 -> fd00::1:7890 | done |
 | v0.0.3 | P2 | wisun_ami: UDP receiver (gen_udp inet6) | done |
-| v0.0.4 | P3 | wisun_ami_decode + MQTT publish wisun/ami/<node> | todo |
+| v0.0.4 | P3 | wisun_ami_decode + MQTT publish ami/rx/<addr> | done |
 | v0.0.5 | P4 | wisun_ami_store: MQTT -> Mnesia, keep last 15000 rx | todo |
 | v0.0.6 | P5 | Yaws page ({ehtml, ...}) in store node, port 18100 | todo |
 | v0.1.0 | P6 | OTP releases (daemons) + handoff notes; Phase I complete | todo |
