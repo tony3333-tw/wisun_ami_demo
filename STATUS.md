@@ -18,7 +18,7 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 ## Rules
 - No Amiccom files in this repo (SDK, protocolstack.bin, Keil project, headers).
 - Git only from GitHub Desktop; WSL2 edits and builds via the symlink.
-- rebar3 _build on ext4: export REBAR_BASE_DIR=~/build/wisun_ami_demo
+- rebar3 _build on ext4, one dir per project: REBAR_BASE_DIR=~/build/wisun_ami_demo/<project>
 - Mnesia dir and Yaws logs on ext4 (~/data/wisun_ami_demo), never /mnt/c.
 
 ## Phase I test setup (WSL2, lost on restart)
