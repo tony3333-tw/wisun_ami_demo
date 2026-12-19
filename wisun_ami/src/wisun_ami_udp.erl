@@ -6,6 +6,8 @@
 
 -behaviour(gen_server).
 
+-include("wisun_ami.hrl").
+
 -export([start_link/0]).
 
 -export([init/1,
@@ -30,10 +32,15 @@ init([]) ->
                                  {active, true}]),
     {ok, #state{socket = Socket}}.
 
-handle_info({udp, Socket, Addr, Port, Packet},
+handle_info({udp, Socket, Addr, _Port, Packet},
             #state{socket = Socket} = State) ->
-    io:format("rx ~s:~p ~p~n",
-              [inet:ntoa(Addr), Port, Packet]),
+    case wisun_ami_decode:decode(Addr, Packet) of
+        {ok, Reading} ->
+            print_reading(Reading);
+        {error, Reason} ->
+            io:format("bad packet from ~s: ~p ~p~n",
+                      [inet:ntoa(Addr), Reason, Packet])
+    end,
     {noreply, State};
 handle_info(_Other, State) ->
     {noreply, State}.
@@ -47,3 +54,16 @@ handle_cast(_Msg, State) ->
 terminate(_Reason, #state{socket = Socket}) ->
     gen_udp:close(Socket),
     ok.
+
+print_reading(#reading{node = Node,
+                       seq = Seq,
+                       energy_wh = EnergyWh,
+                       volt_dv = VoltDv,
+                       current_ma = CurrentMa}) ->
+    io:format("rx ~s seq=~p energy=~pWh volt=~p.~pV current=~pmA~n",
+              [inet:ntoa(Node),
+               Seq,
+               EnergyWh,
+               VoltDv div 10,
+               VoltDv rem 10,
+               CurrentMa]).
