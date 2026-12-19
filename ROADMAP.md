@@ -21,3 +21,19 @@
 - Node online/offline status on the web page
 - Downlink to nodes (SDK udp.c server port 7890, e.g. LED control)
 - CSV export of readings
+
+## Design notes
+
+### P4: wisun_ami_store_db, what happens to each MQTT message
+
+```mermaid
+flowchart TD
+    A["MQTT message arrives<br/>(from wisun_ami_store, subscribed to ami/#)"] --> B{"Which topic?"}
+    B -->|"ami/rx/addr"| C["Write ami_rx row<br/>history, time key"]
+    C --> D["Update ami_node<br/>latest reading per meter"]
+    D --> E["Trim ami_rx<br/>keep newest 15000"]
+    B -->|"ami/status"| F["Write ami_status<br/>online + time"]
+    B -->|"other topic or empty payload"| G["ignore"]
+    B -.->|"bad JSON or missing field"| H["nothing written<br/>warning logged"]
+    R[/"Read side, for the P5 Yaws page:<br/>nodes(), rx(N), rx_count(), status()"/]
+```
