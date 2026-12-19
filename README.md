@@ -44,6 +44,11 @@ MQTT message on ami/rx/<addr>:
 
 ami/status (retained): {"online":true}, or {"online":false} (also the last will).
 
+## Workflow
+
+Edit and commit on Win11 (Git Bash + GitHub Desktop); git pull and run in
+WSL2 (Phase I) or on the RPi4 (Phase II).
+
 ## Run (Phase I)
 
     # once after each WSL2 restart (see STATUS.md)
@@ -57,11 +62,11 @@ ami/status (retained): {"online":true}, or {"online":false} (also the last will)
 
     # terminal 2: run
     cd wisun_ami
-    REBAR_BASE_DIR=~/build/wisun_ami_demo/wisun_ami rebar3 shell
+    rebar3 shell
     1> wisun_ami_fake:start().
     2> wisun_ami_fake:stop().
 
     # tests
-    REBAR_BASE_DIR=~/build/wisun_ami_demo/wisun_ami rebar3 eunit
+    rebar3 eunit
 
 See STATUS.md (where we are), ROADMAP.md (plan), CHANGELOG.md (releases).

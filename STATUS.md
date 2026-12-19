@@ -17,9 +17,8 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 
 ## Rules
 - No Amiccom files in this repo (SDK, protocolstack.bin, Keil project, headers).
-- Git only from GitHub Desktop; WSL2 edits and builds via the symlink.
-- rebar3 _build on ext4, one dir per project: REBAR_BASE_DIR=~/build/wisun_ami_demo/<project>
-- Mnesia dir and Yaws logs on ext4 (~/data/wisun_ami_demo), never /mnt/c.
+- Win11 clone (Git Bash + GitHub Desktop): edit, commit, push, tag. WSL2 clone (later RPi4): git pull, build, run, test only.
+- Runtime files (_build, mnesia_data, yaws_logs) stay inside the WSL2/RPi4 clone, gitignored.
 
 ## Phase I test setup (WSL2, lost on restart)
     sudo ip -6 addr add fd00::1/128 dev lo     # host
@@ -37,3 +36,4 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 - 2026-12-19 P1 done: fake sender verified with tcpdump; ROADMAP.md and CHANGELOG.md added.
 - 2026-12-19 P2 done: wisun_ami_udp receives fake nodes, started by supervisor.
 - 2026-12-19 P3 done: fake nodes -> UDP -> decoder -> MQTT ami/rx/<addr>; prefix ami/ (not wisun/) so it never mixes with wisun_mesh_demo's store; layout changed to two rebar3 projects like wisun_mesh_demo.
+- 2026-12-19 Workflow: symlink replaced by a separate WSL2 clone (Win11 edits/commits, WSL2 pulls/runs); v0.0.4 tagged on ef57206.
