@@ -5,6 +5,19 @@ Format follows Keep a Changelog; versions follow ROADMAP.md.
 
 ## [Unreleased]
 
+## [0.0.5] - 2026-12-21
+### Added
+- wisun_ami_store: subscribes to ami/# and keeps readings in Mnesia,
+  on its own named node (rebar3 shell --sname wisun_ami_store).
+- wisun_ami_store_db: tables ami_rx (newest 15000), ami_node (latest
+  per meter), ami_status; eunit tests with ram_copies.
+- ROADMAP design notes: store_db flow, development workflow and
+  Phase I data flow (Mermaid).
+### Changed
+- Workflow: Win11 clone edits and commits (Git Bash + GitHub Desktop);
+  a separate WSL2 clone (later the RPi4) pulls and runs. No symlink,
+  no REBAR_BASE_DIR; mnesia_data/ and yaws_logs/ are gitignored.
+
 ## [0.0.4] - 2026-12-19
 ### Added
 - wisun_ami_decode: payload v1 -> #reading{} record, eunit tests

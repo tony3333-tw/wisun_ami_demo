@@ -6,8 +6,8 @@ The Wi-SUN stack stays on the Amiccom BR; this repo is host side only.
 Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 
 ## Current
-- Version: v0.0.4 (P3 done)
-- Next: P4, wisun_ami_store: subscribe ami/# -> Mnesia (last 15000 rx)
+- Version: v0.0.5 (P4 done)
+- Next: P5, Yaws page ({ehtml, ...} + local htmx) in the store node, port 18100
 
 ## Stack (same as wisun_mesh_demo)
 - asdf Erlang 27.3.4.3, rebar3 (see .tool-versions)
@@ -37,3 +37,4 @@ Plan and versions: see ROADMAP.md. Released changes: see CHANGELOG.md.
 - 2026-12-19 P2 done: wisun_ami_udp receives fake nodes, started by supervisor.
 - 2026-12-19 P3 done: fake nodes -> UDP -> decoder -> MQTT ami/rx/<addr>; prefix ami/ (not wisun/) so it never mixes with wisun_mesh_demo's store; layout changed to two rebar3 projects like wisun_mesh_demo.
 - 2026-12-19 Workflow: symlink replaced by a separate WSL2 clone (Win11 edits/commits, WSL2 pulls/runs); v0.0.4 tagged on ef57206.
+- 2026-12-21 P4 done: wisun_ami_store stores ami/# in Mnesia (ami_rx, ami_node, ami_status) on node wisun_ami_store@ada; 57 readings survived a restart.
