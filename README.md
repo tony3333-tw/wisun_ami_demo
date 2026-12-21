@@ -22,7 +22,7 @@ Phase I (Win11 WSL2, fake nodes, no radio):
 Phase II (RPi4, real nodes): the fake nodes are replaced by
 Amiccom nodes -> BR -> SLIP -> tunslip6 -> tun0; the rest is unchanged.
 
-Next (see ROADMAP.md): wisun_ami_store subscribes to ami/# and keeps
+Store and web (P4, P5): wisun_ami_store subscribes to ami/# and keeps
 readings in Mnesia; a Yaws page ({ehtml, ...} + htmx) shows them.
 
 ## Pieces
@@ -57,6 +57,9 @@ WSL2 (Phase I) or on the RPi4 (Phase II).
     sudo ip -6 addr add fd00::12/128 dev lo
     sudo ip -6 addr add fd00::13/128 dev lo
 
+    # in every new terminal: must print []
+    echo "[$REBAR_BASE_DIR]"
+
     # terminal 1: watch MQTT
     mosquitto_sub -h localhost -t 'ami/#' -v
 
@@ -65,6 +68,10 @@ WSL2 (Phase I) or on the RPi4 (Phase II).
     rebar3 shell
     1> wisun_ami_fake:start().
     2> wisun_ami_fake:stop().
+
+    # terminal 3: store + web page, then open http://localhost:18100/
+    cd wisun_ami_store
+    rebar3 shell --sname wisun_ami_store
 
     # tests
     rebar3 eunit

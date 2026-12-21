@@ -8,7 +8,7 @@
 | v0.0.3 | P2 | wisun_ami: UDP receiver (gen_udp inet6) | done |
 | v0.0.4 | P3 | wisun_ami_decode + MQTT publish ami/rx/<addr> | done |
 | v0.0.5 | P4 | wisun_ami_store: MQTT ami/# -> Mnesia, keep last 15000 rx | done |
-| v0.0.6 | P5 | Yaws page ({ehtml, ...}) in store node, port 18100 | todo |
+| v0.0.6 | P5 | Yaws page ({ehtml, ...} + local htmx) in store node, port 18100 | done |
 | v0.1.0 | P6 | OTP releases (daemons) + handoff notes; Phase I complete | todo |
 
 ## Phase II: RPi4, real Amiccom nodes
@@ -77,8 +77,25 @@ flowchart LR
     subgraph N["node 2: wisun_ami_store (--sname wisun_ami_store)"]
         S["wisun_ami_store"] --> DB[("wisun_ami_store_db<br/>Mnesia")]
     end
-    DB -.-> Y["Yaws page<br/>(P5)"]
+    DB --> Y["wisun_ami_web: Yaws page<br/>port 18100, in node 2"]
 ```
 
 In Phase II only the left box changes: Amiccom nodes -> BR -> SLIP ->
 tunslip6 -> tun0 instead of wisun_ami_fake.
+
+### P5: the web page
+
+Yaws runs embedded in node 2; the browser loads the frame once, then htmx
+(a local copy in priv/www/js) reloads each part every 5 s.
+
+```mermaid
+flowchart LR
+    W["Browser<br/>http://localhost:18100/"] -->|"once"| I["index.yaws<br/>page frame + local htmx"]
+    W -->|"htmx every 5 s"| P["status.yaws<br/>meters.yaws<br/>rx.yaws"]
+    subgraph N["node 2: wisun_ami_store@ada"]
+        I --> H["wisun_ami_web_html<br/>ehtml, escaped text"]
+        P --> H
+        P --> DB[("wisun_ami_store_db<br/>Mnesia")]
+        Y["wisun_ami_web<br/>embedded Yaws 2.2.0, port 18100"] -.->|"serves priv/www"| I
+    end
+```

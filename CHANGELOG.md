@@ -5,6 +5,17 @@ Format follows Keep a Changelog; versions follow ROADMAP.md.
 
 ## [Unreleased]
 
+## [0.0.6] - 2026-12-21
+### Added
+- wisun_ami_web: Yaws 2.2.0 embedded in wisun_ami_store's node, port
+  18100, started at app start (the store keeps running if Yaws fails).
+- wisun_ami_web_html: the page as ehtml (status, meters, latest 20
+  readings); values escaped; meters silent > 30 s shown grey; eunit tests.
+- priv/www: index, status, meters, rx .yaws pages; htmx 1.9.12 as a
+  local copy (no CDN).
+- ROADMAP: P5 web page diagram; Yaws shown in the Phase I data flow.
+- STATUS and README: never set REBAR_BASE_DIR (check: echo "[$REBAR_BASE_DIR]").
+
 ## [0.0.5] - 2026-12-21
 ### Added
 - wisun_ami_store: subscribes to ami/# and keeps readings in Mnesia,
