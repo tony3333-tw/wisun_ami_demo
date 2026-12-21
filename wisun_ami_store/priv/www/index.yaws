@@ -1,0 +1,6 @@
+<erl>
+%% the page frame; its parts come from the other .yaws pages via htmx
+out(_A) ->
+    [{html, "<!DOCTYPE html>\n"},
+     {ehtml, wisun_ami_web_html:page()}].
+</erl>

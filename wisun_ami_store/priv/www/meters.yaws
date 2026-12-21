@@ -1,0 +1,4 @@
+<erl>
+out(_A) ->
+    {ehtml, wisun_ami_web_html:meters(wisun_ami_store_db:nodes(), erlang:system_time(second))}.
+</erl>

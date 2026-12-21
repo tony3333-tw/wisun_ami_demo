@@ -1,0 +1,4 @@
+<erl>
+out(_A) ->
+    {ehtml, wisun_ami_web_html:status(wisun_ami_store_db:status(), erlang:system_time(second))}.
+</erl>
